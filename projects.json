@@ -75,6 +75,28 @@
         "report.js",
         "report-data.json"
       ]
+    },
+    {
+      "id": "frequensee",
+      "title": "FrequenSee",
+      "section": "datascience",
+      "route": "datascience/frequensee/",
+      "repo": "https://github.com/chrisp-bacon2024/FrequenSee.git",
+      "branch": "main",
+      "localPath": "../Audio Visualizer",
+      "entry": "index.html",
+      "sourceUrl": "https://github.com/chrisp-bacon2024/FrequenSee",
+      "build": {
+        "install": "npm ci",
+        "command": "npm run build",
+        "output": "dist"
+      },
+      "include": [
+        "index.html",
+        "assets/**",
+        "*.wav"
+      ],
+      "test": "npm ci && npm test"
     }
   ]
 }

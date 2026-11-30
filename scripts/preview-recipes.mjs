@@ -143,5 +143,61 @@ export default {
         // Partway through: the heap above, the sorted rainbow growing from
         // the bottom.
         poster: 12
+    },
+
+    "frequensee": {
+        alt: "FrequenSee: a pink-noise sweep from 20 Hz to 20 kHz moves across the RTA spectrum while the spectrogram fills in below",
+        // Tall enough for the spectrum and the spectrogram (together about
+        // 740px, starting about 480px down) to fit on screen.
+        viewport: [1440, 1300],
+        async prepare(page) {
+            await page.waitFor(`document.getElementById("meta")?.textContent.includes("test_pink_sweep.wav")`);
+            await page.select("#view-select", "rta");
+            await page.wait(800);
+            // The sample is 10 s and plays at its own speed (Web Audio has no
+            // slower option), so play it twice: when the first sweep ends,
+            // seek back to the start and press play again, as a visitor would.
+            await page.eval(`(() => {
+                const button = document.getElementById("play-btn");
+                const time = document.getElementById("playback-time");
+                const seek = document.getElementById("seek-slider");
+                window.pfSweeps = 0;
+                new MutationObserver(() => {
+                    if (button.getAttribute("aria-label") !== "Play" || !time.textContent.startsWith("0:10")) return;
+                    window.pfSweeps++;
+                    if (window.pfSweeps === 1) {
+                        seek.value = "0";
+                        seek.dispatchEvent(new Event("input", { bubbles: true }));
+                        seek.dispatchEvent(new Event("change", { bubbles: true }));
+                        button.click();
+                    }
+                }).observe(button, { attributes: true, attributeFilter: ["aria-label"] });
+            })()`);
+            // Film the spectrum and the spectrogram together, centred in a
+            // 16:10 box (the pair is taller than 16:10).
+            await page.eval(`(() => {
+                const r = document.getElementById("rta-stack").getBoundingClientRect();
+                const pad = 12;
+                const height = r.height + 2 * pad;
+                const width = height * 16 / 10;
+                const box = document.createElement("div");
+                box.id = "pf-preview-frame";
+                Object.assign(box.style, {
+                    position: "absolute", pointerEvents: "none",
+                    left: (r.left + r.width / 2 - width / 2 + scrollX) + "px",
+                    top: (r.top - pad + scrollY) + "px",
+                    width: width + "px", height: height + "px"
+                });
+                document.body.append(box);
+            })()`);
+        },
+        frame: "#pf-preview-frame",
+        start: page => page.click("#play-btn"),
+        done: `window.pfSweeps >= 2`,
+        hold: 1.2,
+        length: CLIP_SECONDS,
+        maxSeconds: 30,
+        // Mid-sweep: the peak partway across the spectrum.
+        poster: 5
     }
 };
