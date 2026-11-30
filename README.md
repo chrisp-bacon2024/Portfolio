@@ -37,6 +37,7 @@ docs/            deployment and adding-a-project guides
 | `/datascience/` | Data Science |
 | `/datascience/phillycrimesports/` | Philly Crime & Sports report (from [its own repository](https://github.com/chrisp-bacon2024/Philly-Crime-and-Sports)) |
 | `/datascience/frequensee/` | FrequenSee (from [its own repository](https://github.com/chrisp-bacon2024/FrequenSee)) |
+| `/datascience/alzheimersmri/` | Alzheimer's MRI Classification report (from [its own repository](https://github.com/chrisp-bacon2024/Alzheimer-s-MRI-Classification)) |
 | `/compositions/` | Compositions |
 | `/about/` | About |
 
@@ -53,6 +54,7 @@ docs/            deployment and adding-a-project guides
   E:\Programming\Sorting Visualizer         https://github.com/chrisp-bacon2024/Sorting-Visualizer
   E:\Programming\Philly Crime and Sports    https://github.com/chrisp-bacon2024/Philly-Crime-and-Sports
   E:\Programming\Audio Visualizer           https://github.com/chrisp-bacon2024/FrequenSee
+  E:\Programming\Alzheimer's MRI Classification  https://github.com/chrisp-bacon2024/Alzheimer-s-MRI-Classification
   ```
 
   If a clone lives somewhere else, create `projects.local.json` (git-ignored):

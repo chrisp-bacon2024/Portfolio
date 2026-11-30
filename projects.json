@@ -97,6 +97,28 @@
         "*.wav"
       ],
       "test": "npm ci && npm test"
+    },
+    {
+      "id": "alzheimers-mri",
+      "title": "Alzheimer's MRI Classification",
+      "section": "datascience",
+      "route": "datascience/alzheimersmri/",
+      "repo": "https://github.com/chrisp-bacon2024/Alzheimer-s-MRI-Classification.git",
+      "branch": "main",
+      "localPath": "../Alzheimer's MRI Classification",
+      "entry": "index.html",
+      "sourceUrl": "https://github.com/chrisp-bacon2024/Alzheimer-s-MRI-Classification",
+      "include": [
+        "index.html",
+        "report.css",
+        "report.js",
+        "results/*.json",
+        "Images/sample_mris.png",
+        "Images/cropped_samples.png",
+        "Images/gradcam_binary_correct.png",
+        "Images/gradcam_severity_correct.png",
+        "Images/gradcam_severity_misclassified.png"
+      ]
     }
   ]
 }
