@@ -148,7 +148,7 @@ export default {
     "frequensee": {
         alt: "FrequenSee: a pink-noise sweep from 20 Hz to 20 kHz moves across the RTA spectrum while the spectrogram fills in below",
         // Tall enough for the spectrum and the spectrogram (together about
-        // 740px, starting about 480px down) to fit on screen.
+        // 750px, starting about 520px down) to fit on screen.
         viewport: [1440, 1300],
         async prepare(page) {
             await page.waitFor(`document.getElementById("meta")?.textContent.includes("test_pink_sweep.wav")`);
