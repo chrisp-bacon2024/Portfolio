@@ -21,7 +21,7 @@ test("injection adds chrome assets, the bar and the site name, and nothing else"
     // The app's own markup is untouched.
     const strip = html => html
         .replace(/<!-- Portfolio bar[\s\S]*?<!-- End portfolio bar\. -->\n?/, "")
-        .replace(/<!-- Portfolio chrome[\s\S]*?<\/script>\n/, "")
+        .replace(/<!-- Portfolio chrome[\s\S]*?chrome\.js" defer><\/script>\n/, "")
         .replace(/<title>.*<\/title>/, "")
         .replace(/\n+/g, "\n");
     assert.equal(strip(out), strip(APP_HTML));

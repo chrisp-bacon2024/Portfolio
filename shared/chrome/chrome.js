@@ -111,6 +111,33 @@
         });
     }
 
+    // Light/dark toggle. The mode is data-theme on <html>: "dark" or "light"
+    // when the visitor has chosen (saved under "pf-theme" and re-applied by
+    // the inline script in <head> on every page), absent when the device's
+    // setting decides. Hosted apps watch that attribute to redraw canvases.
+    function setupThemeToggle(button) {
+        const root = document.documentElement;
+        const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+        const mode = () => root.getAttribute("data-theme") || (deviceDark.matches ? "dark" : "light");
+
+        function render() {
+            const dark = mode() === "dark";
+            button.setAttribute("aria-pressed", String(dark));
+            button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        button.addEventListener("click", () => {
+            const next = mode() === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("pf-theme", next); } catch (error) { /* private mode: this page only */ }
+            render();
+        });
+        deviceDark.addEventListener("change", render);
+        button.hidden = false;
+        render();
+    }
+
+    document.querySelectorAll("[data-pf-theme-toggle]").forEach(setupThemeToggle);
     document.querySelectorAll("[data-pf-isolate]").forEach(isolateKeyboard);
     document.querySelectorAll("[data-pf-skip]").forEach(setupSkipLink);
     document.querySelectorAll("[data-pf-menu]").forEach(setupMenu);

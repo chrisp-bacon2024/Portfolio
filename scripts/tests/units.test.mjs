@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { validateConfig } from "../lib/config.mjs";
 import { createMatcher, globToRegExp } from "../lib/glob.mjs";
 import { rootPrefix } from "../lib/paths.mjs";
-import { parseRootTokens, prefixTokens, renderScopedTokens } from "../lib/tokens.mjs";
+import { parseRootTokens, prefixTokens, renderRootTokens, renderScopedTokens } from "../lib/tokens.mjs";
 import { isProjectDenied } from "../lib/site.mjs";
 
 test("glob: * stays within one directory, ** crosses directories", () => {
@@ -38,7 +38,8 @@ test("rootPrefix walks back to the site root", () => {
 });
 
 test("tokens: parsed from :root, prefixed, var() references renamed", () => {
-    const css = ":root {\n  /* c */ --color-navy: #284a63;\n  --color-heading: var(--color-navy);\n  --font-serif: \"Times New Roman\", serif;\n}";
+    const css = ":root {\n  /* c */ --color-navy: #284a63;\n  --color-heading: var(--color-navy);\n  --font-serif: \"Times New Roman\", serif;\n}\n"
+        + ":root[data-theme=\"dark\"] {\n  --color-heading: #a9d2f0;\n}";
     assert.deepEqual(parseRootTokens(css), [
         ["--color-navy", "#284a63"],
         ["--color-heading", "var(--color-navy)"],
@@ -48,6 +49,20 @@ test("tokens: parsed from :root, prefixed, var() references renamed", () => {
     const scoped = renderScopedTokens(css);
     assert.match(scoped, /^\.pf-scope \{/);
     assert.doesNotMatch(scoped, /var\(--(?!pf-)/);
+});
+
+test("tokens: dark mode follows the device unless the visitor chose, and the toggle wins", () => {
+    const css = ":root {\n  --color-heading: #284a63;\n}\n:root[data-theme=\"dark\"] {\n  --color-heading: #a9d2f0;\n}";
+    const root = renderRootTokens(css);
+    assert.match(root, /^:root \{\n  color-scheme: light;\n  --color-heading: #284a63;/);
+    assert.match(root, /@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data-theme="light"\]\) \{\n    color-scheme: dark;\n    --color-heading: #a9d2f0;/);
+    assert.match(root, /\n:root\[data-theme="dark"\] \{\n  color-scheme: dark;\n  --color-heading: #a9d2f0;/);
+    // The chrome's copy is prefixed and scoped, without color-scheme.
+    const scoped = renderScopedTokens(css);
+    assert.match(scoped, /:root\[data-theme="dark"\] \.pf-scope \{\n  --pf-color-heading: #a9d2f0;/);
+    assert.doesNotMatch(scoped, /\scolor-scheme:/);
+    // A dark override must name an existing token.
+    assert.throws(() => renderRootTokens(css.replace("--color-heading: #a9d2f0", "--color-typo: #000")), /unknown tokens/);
 });
 
 test("config validation rejects bad routes, sections and duplicates", () => {

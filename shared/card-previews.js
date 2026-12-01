@@ -14,10 +14,36 @@
      poster shows, and the button can still play it;
    - the button pauses and resumes it (WCAG 2.2.2), and a pause sticks until
      the visitor presses play again;
-   - without JavaScript the poster image shows and nothing moves. */
+   - without JavaScript the poster image shows and nothing moves.
+
+   Light and dark mode: a card can name dark-mode versions of its files,
+   data-poster-dark on the <video>, data-src-dark on each <source> and on a
+   thumbnail <img>. They're swapped in while the site is dark (the device
+   setting, or the header's toggle: data-theme on <html>), and back again. */
 
 (() => {
     "use strict";
+
+    const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const isDark = () => {
+        const chosen = document.documentElement.getAttribute("data-theme");
+        return chosen ? chosen === "dark" : deviceDark.matches;
+    };
+
+    // Points `attr` at the light or dark file; returns true if it changed.
+    function pick(el, attr, darkKey, lightKey) {
+        if (!el.dataset[darkKey]) return false;
+        if (!el.dataset[lightKey]) el.dataset[lightKey] = el.getAttribute(attr) || "";
+        const want = isDark() ? el.dataset[darkKey] : el.dataset[lightKey];
+        if (el.getAttribute(attr) === want) return false;
+        el.setAttribute(attr, want);
+        return true;
+    }
+
+    // Thumbnails (and previews, below) follow the mode.
+    const thumbnails = [...document.querySelectorAll(".card-media img[data-src-dark]")];
+    const applyThumbnails = () => thumbnails.forEach(img => pick(img, "src", "srcDark", "srcLight"));
+    applyThumbnails();
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const previews = [...document.querySelectorAll("[data-card-preview]")].map(root => ({
@@ -29,7 +55,27 @@
         userPaused: reducedMotion.matches
     })).filter(preview => preview.video && preview.button);
 
+    // Swaps a preview's poster and video files for the current mode. A
+    // reload stops the video, so sync() restarts it if it should be playing.
+    function applyMode(preview) {
+        const { video } = preview;
+        const posterChanged = pick(video, "poster", "posterDark", "posterLight");
+        const sources = [...video.querySelectorAll("source")].map(source => pick(source, "src", "srcDark", "srcLight"));
+        if (sources.some(Boolean)) video.load();
+        return posterChanged || sources.some(Boolean);
+    }
+
+    const modeChanged = () => {
+        applyThumbnails();
+        for (const preview of previews) {
+            if (applyMode(preview)) sync(preview);
+        }
+    };
+    deviceDark.addEventListener("change", modeChanged);
+    new MutationObserver(modeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     if (previews.length === 0) return;
+    previews.forEach(applyMode);
 
     function render(preview) {
         const playing = !preview.video.paused;

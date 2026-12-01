@@ -2,6 +2,7 @@
 //
 //   npm run previews                        every project with a recipe
 //   npm run previews -- genetic-snake       just one (or several) by id
+//   npm run previews -- --dark [ids...]     the dark-mode versions
 //
 // For each recipe in scripts/preview-recipes.mjs it serves the site exactly
 // as `npm run dev` would (from the local project folders), drives the real
@@ -11,6 +12,9 @@
 //                               Chrome's screencast at the page's CSS size
 //   poster.webp                 still frame, 1200×750 (BRAND_GUIDELINES 7.9),
 //                               a separate full-resolution screenshot
+// With --dark the app is filmed in the site's dark mode, and the files are
+// preview-dark.webm, preview-dark.mp4 and poster-dark.webp. Cards switch to
+// them in dark mode (shared/card-previews.js).
 //
 // Needs Google Chrome (or CHROME_PATH) and ffmpeg (or FFMPEG_PATH).
 
@@ -29,6 +33,8 @@ const FFMPEG = process.env.FFMPEG_PATH || "ffmpeg";
 const VIDEO = { width: 800, height: 500, fps: 30 };
 const POSTER = { width: 1200, height: 750 };
 const PIXEL_RATIO = 2; // for the poster screenshot
+const DARK = process.argv.includes("--dark");
+const SUFFIX = DARK ? "-dark" : "";
 
 function serveSite(config) {
     const outputs = collectOutputs(config);
@@ -81,6 +87,7 @@ async function openRecipe(recipe, baseUrl, project) {
     const { page } = opened;
     const [vw, vh] = recipe.viewport;
     await page.send("Emulation.setDeviceMetricsOverride", { width: vw, height: vh, deviceScaleFactor: PIXEL_RATIO, mobile: false });
+    await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: DARK ? "dark" : "light" }] });
     await page.goto(`${baseUrl}/${project.route}`);
     await recipe.prepare(page);
     const rect = await page.eval(`(() => {
@@ -197,14 +204,15 @@ function encode(id, recipe, { frames, stoppedAt, crop, poster }) {
         const input = ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "frames.txt", "-t", seconds.toFixed(3)];
         const run = args => execFileSync(FFMPEG, args, { cwd: work, stdio: ["ignore", "inherit", "inherit"] });
 
-        run([...input, "-vf", video, "-an", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", "-deadline", "good", path.join(out, "preview.webm")]);
-        run([...input, "-vf", video, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-profile:v", "high", "-movflags", "+faststart", path.join(out, "preview.mp4")]);
+        run([...input, "-vf", video, "-an", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", "-deadline", "good", path.join(out, `preview${SUFFIX}.webm`)]);
+        run([...input, "-vf", video, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-profile:v", "high", "-movflags", "+faststart", path.join(out, `preview${SUFFIX}.mp4`)]);
 
         writeFileSync(path.join(work, "poster.png"), Buffer.from(poster, "base64"));
-        run(["-y", "-loglevel", "error", "-i", "poster.png", "-vf", `scale=${POSTER.width}:${POSTER.height}:flags=lanczos`, "-quality", "82", path.join(out, "poster.webp")]);
+        run(["-y", "-loglevel", "error", "-i", "poster.png", "-vf", `scale=${POSTER.width}:${POSTER.height}:flags=lanczos`, "-quality", "82", path.join(out, `poster${SUFFIX}.webp`)]);
 
         const size = name => `${Math.round(statSync(path.join(out, name)).size / 1024)} KB`;
-        console.log(`  ${seconds.toFixed(1)} s, ${frames.length} frames -> preview.webm ${size("preview.webm")}, preview.mp4 ${size("preview.mp4")}, poster.webp ${size("poster.webp")}`);
+        const names = ["preview.webm", "preview.mp4", "poster.webp"].map(name => name.replace(".", `${SUFFIX}.`));
+        console.log(`  ${seconds.toFixed(1)} s, ${frames.length} frames -> ${names.map(name => `${name} ${size(name)}`).join(", ")}`);
     } finally {
         rmSync(work, { recursive: true, force: true });
     }
@@ -217,7 +225,7 @@ async function main() {
         throw new Error("ffmpeg not found. Install it, or set FFMPEG_PATH.");
     }
     const config = loadConfig();
-    const wanted = process.argv.slice(2);
+    const wanted = process.argv.slice(2).filter(arg => arg !== "--dark");
     const unknown = wanted.filter(id => !recipes[id]);
     if (unknown.length) throw new Error(`No preview recipe for: ${unknown.join(", ")}`);
     const ids = wanted.length ? wanted : Object.keys(recipes);
@@ -229,7 +237,7 @@ async function main() {
         for (const id of ids) {
             const project = config.projects.find(p => p.id === id);
             if (!project) throw new Error(`"${id}" has a recipe but isn't in projects.json`);
-            console.log(`Recording ${project.title}...`);
+            console.log(`Recording ${project.title}${DARK ? " (dark mode)" : ""}...`);
             encode(id, recipes[id], await record(id, recipes[id], baseUrl, project));
         }
     } finally {

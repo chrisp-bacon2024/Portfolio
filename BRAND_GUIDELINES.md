@@ -111,6 +111,28 @@ The stylesheet contains rules for a `#runAlgorithm` button (`#2563eb`, hover `#1
 | Sky `#65b5e8` on white | 2.25 : 1 | **Never text.** Rules, borders, focus rings beside navy only. |
 | Slate-300 `#cbd5e1` on white | 1.48 : 1 | Borders only. |
 
+### 2.6 Dark mode
+
+Light mode is the canonical brand; dark mode is the same system with the surfaces inverted, for visitors who prefer it.
+
+- **Switching:** it follows the visitor's device (`prefers-color-scheme`) until they use the sun/moon toggle in the site header, which sets `data-theme="dark"` or `"light"` on `<html>` and remembers the choice (`localStorage`, key `pf-theme`). An inline script in every page's `<head>` re-applies it before the page draws.
+- **Tokens:** only the semantic tokens change; raw brand colours (navy, sky, the slate scale) keep their values. The dark values live in `shared/brand-tokens.css` (`:root[data-theme="dark"]`), and the build emits them for both the device setting and the toggle. Code that draws anything should use a semantic token (`--color-text`, `--color-surface`, `--color-link`, `--color-data-main`...), never a raw one, so it follows the mode.
+- **Palette:** background slate-900 `#0f172a`; surfaces `#151f33` (cards, panels) and `#1e293b` (muted); text `#e2e8f0`; headings a light blue `#a9d2f0` in place of navy; links `#8fc6ee`; selected state a lighter navy `#2f5d80` with the sky border; rules and borders `#243147` / `#334155`. Sky stays the accent.
+- **Charts:** the main series is `--color-data-main` (navy in light, `#7fbbe6` in dark) and context marks `--color-data-context`. Canvas and SVG charts re-read their colours and redraw when the mode changes (watch `data-theme` on `<html>` and the `prefers-color-scheme` media query). A project's own data colours may get brighter dark-mode variants where the light ones are too dim.
+- **Card previews:** each card has dark-mode recordings (`npm run previews -- --dark`), swapped in by `shared/card-previews.js`.
+- **Images:** photos, MRI figures and saved plots stay as they are.
+
+| Dark-mode pair (on `#0f172a`) | Ratio | Guidance |
+|---|---|---|
+| Text `#e2e8f0` | 14.5 : 1 | Body text. |
+| Heading `#a9d2f0` | 11.2 : 1 | Any size. |
+| Link `#8fc6ee` | 9.8 : 1 | Any size. |
+| Label `#a3b1c4` | 8.2 : 1 | Labels. |
+| Secondary `#94a3b8` | 7.0 : 1 | Normal text (6.4 : 1 on surfaces). |
+| White on selected `#2f5d80` | 7.0 : 1 | Any size. |
+| Muted `#64748b` | 3.8 : 1 | Decorative or "not applicable" text only. |
+| Data context `#6b7a90` | 4.1 : 1 | Chart marks, not text. |
+
 ---
 
 ## 3. Typography
@@ -609,7 +631,8 @@ There is one navigation surface: the **site header**. It sits at the top of ever
 | Links | Section-title style: 13px, bold, uppercase, `.06em` tracking, slate-600, 6px gaps, `padding: 8px 12px`, 6px radius. |
 | Link hover | Slate-100 background. |
 | Current section | The **[Existing]** selected-button treatment (navy background, sky border, white text) plus `aria-current="page"` on section pages. Project pages and apps highlight their parent section (`aria-current="true"`). |
-| At 900px or narrower | The links collapse into the dropdown pattern (4.5). The trigger shows the current section name and a `▾` caret (just "Menu" at 700px or narrower). The menu is a white surface with an 8px radius and the float shadow. |
+| Light/dark toggle (right) | A 36px icon button: a moon in light mode, a sun in dark mode, with `aria-pressed` and a "Dark mode" label (2.6). |
+| At 1060px or narrower | The links collapse into the dropdown pattern (4.5), since below that the wordmark, five links and the light/dark toggle no longer fit on one line. The trigger shows the current section name and a `▾` caret (just "Menu" at 700px or narrower). The menu is a white surface with an 8px radius and the float shadow. |
 
 #### Portfolio bar (inside applications)
 
@@ -799,7 +822,7 @@ A project card's thumbnail may be a short **card preview**: a silent loop of the
 - the wordmark (12px, bold, uppercase, `.08em`, navy) with a short sky rule;
 - the five main navigation links repeated in 13px slate-500, plus GitHub, LinkedIn and email; hover turns them navy;
 - a copyright line in 12px slate-400 (decorative contrast; repeat any essential information elsewhere);
-- no dark footer band: the site stays white from top to bottom.
+- no dark footer band: the footer uses the page background, white from top to bottom in light mode.
 
 ### 7.12 Responsive design
 
@@ -807,7 +830,7 @@ A project card's thumbnail may be a short **card preview**: a silent loop of the
 
 | Width | Navigation and filters | Toolbar-style groups | Grids | Page padding |
 |---|---|---|---|---|
-| 900px or narrower | Collapse into dropdowns | Side by side | Card grids drop to 2 columns | 20px |
+| 900px or narrower | Collapse into dropdowns (the site header already collapsed at 1060px) | Side by side | Card grids drop to 2 columns | 20px |
 | 800px or narrower | Collapsed | Stack in one column with top hairlines (metadata rows, skills) | 2 columns | 20px |
 | 700px or narrower | Collapsed | Stacked | Card grids go to 1 column | 10–16px |
 
@@ -864,7 +887,7 @@ A project card's thumbnail may be a short **card preview**: a silent loop of the
 - use sky `#65b5e8` or slate-400 for meaningful text;
 - add shadows to flat elements;
 - autoplay audio or video (silent card previews, 7.9, are the only exception);
-- design a dark mode first. **[Proposed, optional]** If you add one later, invert the surfaces (slate-900 background, slate-100 text) and keep navy for selection with a sky border, but keep light mode as the canonical brand.
+- design for dark mode first: light mode is the canonical brand, and dark mode (2.6) is derived from it.
 
 ---
 

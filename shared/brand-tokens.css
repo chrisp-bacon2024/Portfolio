@@ -46,6 +46,14 @@
   --color-hover-bg: var(--color-slate-100);
   --color-highlight-row: #eff6ff;
   --color-focus-halo: rgba(101, 181, 232, 0.45);
+  --color-link: var(--color-navy);            /* links, wordmark, emphasised text */
+  --color-focus: var(--color-navy);           /* focus ring */
+  --color-surface-subtle: var(--color-slate-50);
+  --color-border-strong: var(--color-slate-400);  /* hovered card border */
+  --color-surface-overlay: rgba(255, 255, 255, 0.92);  /* controls over images */
+  --color-data-main: var(--color-navy);       /* charts: the main series (7.7) */
+  --color-data-context: var(--color-slate-500); /* charts: context series */
+  --color-on-data-main: var(--color-white);   /* text on a main-series fill */
 
   --color-success-bg: #dcfce7;
   --color-success-text: #166534;
@@ -125,6 +133,50 @@
   --btn-padding-compact: var(--space-1) var(--space-2);
   --surface-padding: var(--space-2-5) var(--space-3);
   --touch-target: 44px;
+}
+
+/* ---- Dark mode (BRAND_GUIDELINES 2.6) ----
+   Overrides of the semantic tokens only; the raw brand colours above keep
+   their values. The build emits this block twice: under
+   @media (prefers-color-scheme: dark) for visitors who haven't chosen (and
+   whose device is dark), and for :root[data-theme="dark"], set when they
+   pick dark with the header's toggle. data-theme="light" forces light.
+   Code that needs a colour should use a semantic token, never a raw one,
+   so it follows the mode. */
+:root[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #151f33;
+  --color-surface-muted: #1e293b;
+  --color-surface-subtle: #131c2e;
+  --color-surface-overlay: rgba(15, 23, 42, 0.88);
+  --color-text: #e2e8f0;
+  --color-text-ui: #cbd5e1;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-heading: #a9d2f0;
+  --color-label: #a3b1c4;
+  --color-link: #8fc6ee;
+  --color-focus: var(--color-sky);
+  --color-border: #334155;
+  --color-border-strong: #52637a;
+  --color-rule: #243147;
+  --color-selected-bg: #2f5d80;
+  --color-selected-bg-hover: #3a6d93;
+  --color-hover-bg: #1e293b;
+  --color-highlight-row: #1a2b45;
+  --color-focus-halo: rgba(101, 181, 232, 0.4);
+  --color-data-main: #7fbbe6;
+  --color-data-context: #6b7a90;
+  --color-on-data-main: #0f172a;
+
+  --color-success-bg: #12341f;
+  --color-success-text: #86efac;
+  --color-success-strong: #4ade80;
+  --color-warning-bg: #2a1d08;
+  --color-warning-text: #fbbf24;
+
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --outline-swatch: 0 0 0 1px rgba(226, 232, 240, 0.55);
 }
 
 /* Breakpoints (use literally in media queries):

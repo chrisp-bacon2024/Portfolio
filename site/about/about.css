@@ -85,7 +85,7 @@
   padding: var(--space-5) var(--space-6);
   border: var(--border);
   border-radius: var(--radius-surface);
-  background: var(--color-slate-50);
+  background: var(--color-surface-subtle);
 }
 .about-body .about-feature-name {
   margin: 0;

@@ -54,7 +54,7 @@
 
 /* Keyboard focus ring (4.10), scoped to the chrome only. */
 .pf-scope :focus-visible {
-  outline: 2px solid var(--pf-color-navy);
+  outline: 2px solid var(--pf-color-focus);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--pf-color-focus-halo);
 }
@@ -82,8 +82,8 @@
   padding: 6px 12px;
   border: var(--pf-border);
   border-radius: var(--pf-radius-control);
-  background: var(--pf-color-white);
-  color: var(--pf-color-navy);
+  background: var(--pf-color-surface);
+  color: var(--pf-color-link);
   font-size: 13px;
   font-weight: 700;
   transform: translateY(-300%);
@@ -102,9 +102,9 @@
   letter-spacing: var(--pf-tracking-title);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--pf-color-navy);
+  color: var(--pf-color-link);
 }
-.pf-scope .pf-wordmark { color: var(--pf-color-navy); }
+.pf-scope .pf-wordmark { color: var(--pf-color-link); }
 
 /* ---- Navigation links (section-title style, 7.4) ---- */
 
@@ -144,7 +144,7 @@
   padding: 0 10px;
   border: var(--pf-border);
   border-radius: var(--pf-radius-control);
-  background: var(--pf-color-white);
+  background: var(--pf-color-surface);
   color: var(--pf-color-text-ui);
   font-size: 13px;
   line-height: 1;
@@ -168,7 +168,7 @@
   padding: 6px;
   border: var(--pf-border);
   border-radius: var(--pf-radius-surface);
-  background: var(--pf-color-white);
+  background: var(--pf-color-surface);
   box-shadow: var(--pf-shadow-float);
 }
 .pf-menu-panel[hidden] { display: none; }
@@ -186,7 +186,7 @@
   z-index: var(--pf-z-chrome);
   flex: none;
   border-bottom: var(--pf-border);
-  background: var(--pf-color-white);
+  background: var(--pf-color-bg);
 }
 
 .pf-site-header-inner {
@@ -200,6 +200,36 @@
   margin: 0 auto;
   padding: 0 20px;
 }
+
+.pf-header-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Light/dark toggle: the moon in light mode, the sun in dark mode. */
+.pf-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: var(--pf-border);
+  border-radius: var(--pf-radius-control);
+  background: var(--pf-color-surface);
+  color: var(--pf-color-text-ui);
+  cursor: pointer;
+  transition: background var(--pf-transition-fast);
+}
+.pf-theme-toggle[hidden] { display: none; }
+/* Extends the hit area to 44px without changing the layout. */
+.pf-theme-toggle::before { content: ""; position: absolute; inset: -4px; }
+.pf-scope .pf-theme-toggle:hover { background: var(--pf-color-hover-bg); }
+.pf-theme-toggle .pf-icon-sun { display: none; }
+.pf-theme-toggle[aria-pressed="true"] .pf-icon-sun { display: block; }
+.pf-theme-toggle[aria-pressed="true"] .pf-icon-moon { display: none; }
 
 .pf-site-header .pf-wordmark { font-size: 19px; }
 .pf-site-header .pf-wordmark::after {
@@ -226,9 +256,10 @@
 }
 .pf-site-nav .pf-menu-list { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 
-/* 900px or narrower: collapse into the dropdown, once the menu script has
+/* 1060px or narrower (where the five links, the wordmark and the toggle no
+   longer fit on one line): collapse into the dropdown, once the menu script has
    initialised (without JavaScript the links simply wrap). */
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .pf-site-nav[data-pf-menu-ready] .pf-menu-button { display: inline-flex; height: 36px; padding: 0 12px; }
   .pf-site-nav[data-pf-menu-ready] .pf-menu-panel {
     position: absolute;
@@ -236,7 +267,7 @@
     min-width: 240px;
     padding: 6px;
     border: var(--pf-border);
-    background: var(--pf-color-white);
+    background: var(--pf-color-surface);
     box-shadow: var(--pf-shadow-float);
   }
   .pf-site-nav[data-pf-menu-ready] .pf-menu-panel[hidden] { display: none; }
@@ -252,13 +283,25 @@
   .pf-site-header .pf-menu-label-short { display: inline; }
 }
 
+/* Narrow phones (under about 400px): the wordmark, "Menu" and the toggle
+   only fit with a smaller wordmark and tighter spacing. */
+@media (max-width: 400px) {
+  .pf-site-header-inner { gap: 8px; padding: 0 12px; }
+  .pf-site-header .pf-wordmark { font-size: 14px; letter-spacing: 0.06em; }
+  .pf-header-end { gap: 4px; }
+  .pf-site-nav[data-pf-menu-ready] .pf-menu-button { padding: 0 10px; }
+}
+@media (max-width: 340px) {
+  .pf-site-header .pf-wordmark { font-size: 12px; }
+}
+
 /* ---- Site footer (portfolio pages, 7.11) ---- */
 
 .pf-site-footer {
   flex: none;
   padding: 24px 20px;
   border-top: var(--pf-border);
-  background: var(--pf-color-white);
+  background: var(--pf-color-bg);
   text-align: center;
 }
 .pf-site-footer .pf-wordmark { font-size: 12px; }
@@ -280,7 +323,7 @@
   font-size: 13px;
 }
 .pf-scope .pf-footer-link { color: var(--pf-color-text-secondary); }
-.pf-scope .pf-footer-link:hover { color: var(--pf-color-navy); text-decoration: underline; text-underline-offset: 3px; }
+.pf-scope .pf-footer-link:hover { color: var(--pf-color-link); text-decoration: underline; text-underline-offset: 3px; }
 .pf-footer-copy { margin: 12px 0 0; font-size: 12px; color: var(--pf-color-text-muted); }
 
 @media (prefers-reduced-motion: reduce) {
