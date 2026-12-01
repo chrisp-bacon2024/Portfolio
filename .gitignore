@@ -17,3 +17,7 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Original photos for the About and Home pages (web copies go in site/about/images/)
+photos/*
+!photos/README.md

@@ -3,6 +3,8 @@
   "siteName": "Christopher M. Palmer",
   "siteUrl": "https://christophermpalmer.com",
   "githubUrl": "https://github.com/chrisp-bacon2024",
+  "linkedinUrl": "https://www.linkedin.com/in/christopher-palmer-0224081a4/",
+  "email": "hire.chrisp.now@gmail.com",
   "sections": [
     { "id": "home", "label": "Home", "path": "" },
     { "id": "softwareengineering", "label": "Software Engineering", "path": "softwareengineering/" },

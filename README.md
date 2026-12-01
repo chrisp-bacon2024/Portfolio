@@ -14,6 +14,8 @@ The visual reference for everything here is [BRAND_GUIDELINES.md](BRAND_GUIDELIN
 
 ```
 site/            portfolio pages (templates with <!-- pf:... --> placeholders)
+  about/images/      web copies of photos (resized, metadata stripped)
+photos/          drop folder for original photos; git-ignored, never published
 shared/          design system, published at /shared/
   brand-tokens.css   brand tokens (portfolio pages only)
   base.css           base styles (portfolio pages only, never loaded into apps)

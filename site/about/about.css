@@ -1,0 +1,242 @@
+/* About page (BRAND_GUIDELINES 7.11). Loads after base.css. */
+
+/* ---- Hero: portrait beside the introduction ---- */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: var(--border);
+  border-radius: var(--radius-control);
+}
+.about-title {
+  margin: var(--space-2) 0 0;
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+}
+.about-title::after {
+  content: "";
+  display: block;
+  width: var(--title-rule-width);
+  height: var(--title-rule-height);
+  margin-top: var(--space-3);
+  border-radius: var(--radius-xs);
+  background: var(--color-accent);
+}
+.about-lede {
+  margin: var(--space-5) 0 0;
+  max-width: 60ch;
+  font-size: 19px;
+  color: var(--color-text-ui);
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-links .btn { min-height: var(--touch-target); }
+
+/* ---- Text sections: heading on the left, prose on the right ---- */
+
+.about-row,
+.about-skills,
+.about-closing {
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-rule);
+}
+.about-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, var(--measure));
+  gap: var(--space-8);
+}
+.about-heading {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+}
+.about-body > :first-child { margin-top: 0; }
+.about-body p { margin: var(--space-4) 0 0; }
+
+.about-quote {
+  padding-left: var(--space-5);
+  border-left: var(--title-rule-height) solid var(--color-accent);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.about-feature {
+  padding: var(--space-5) var(--space-6);
+  border: var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--color-slate-50);
+}
+.about-body .about-feature-name {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-heading);
+}
+.about-feature-name .badge { margin-left: var(--space-1-5); vertical-align: 3px; }
+.about-feature p:last-child { margin-top: var(--space-2); }
+
+/* ---- Experience and education ---- */
+
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.timeline-item + .timeline-item {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+.about-body .timeline-when {
+  margin: 3px 0 0;
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.timeline-role {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-ui);
+  color: var(--color-heading);
+}
+.timeline-sub { font-weight: var(--font-weight-regular); color: var(--color-label); }
+.about-body .timeline-org {
+  margin: 2px 0 0;
+  font-size: var(--font-size-ui);
+  color: var(--color-label);
+}
+.about-body .timeline-org + p { margin-top: var(--space-2); }
+
+/* ---- Skills: toolbar-style groups, an eyebrow over neutral pills ---- */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--space-6);
+}
+.skill-group { padding: 0 var(--space-6); border-left: 1px solid var(--color-rule); }
+.skill-group:nth-child(1),
+.skill-group:nth-child(4) { padding-left: 0; border-left: 0; }
+.skill-group:nth-child(n + 4) {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+.skill-group-wide { grid-column: span 2; }
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  padding: 3px 10px;
+  border-radius: 14px; /* a pill on one line, still rounded if a long one wraps */
+  background: var(--color-surface-muted);
+  color: var(--color-text-ui);
+  font-size: 14px;
+  line-height: var(--leading-ui);
+}
+
+/* ---- Outside of work: bowling, stargazing and eagle at equal heights ---- */
+
+.about-gallery {
+  display: grid;
+  /* 3:4 clip, square photo and 4:3 photo: widths 9:12:16 give them the
+     same height. */
+  grid-template-columns: minmax(0, 9fr) minmax(0, 12fr) minmax(0, 16fr);
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+.about-figure { margin: 0; }
+.about-figure img,
+.about-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-muted);
+}
+.about-figure figcaption {
+  margin-top: var(--space-1-5);
+  font-size: var(--font-size-small);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+.media-frame { position: relative; }
+
+/* ---- Closing: what's next and how to get in touch ---- */
+
+.about-closing { text-align: center; }
+.about-closing p { max-width: var(--measure); margin: var(--space-4) auto 0; }
+.about-closing .about-heading::after {
+  content: "";
+  display: block;
+  width: var(--title-rule-width);
+  height: var(--title-rule-height);
+  margin: var(--space-3) auto 0;
+  border-radius: var(--radius-xs);
+  background: var(--color-accent);
+}
+.about-closing .about-email { font-size: 19px; }
+.about-closing .about-links { justify-content: center; }
+
+/* ---- Narrow screens ---- */
+
+@media (max-width: 900px) {
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-group:nth-child(n) { padding: 0 0 0 var(--space-6); border-left: 1px solid var(--color-rule); margin-top: 0; border-top: 0; }
+  .skill-group:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .skill-group:nth-child(n + 3) { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-rule); }
+  .skill-group-wide { grid-column: auto; }
+}
+
+@media (max-width: 800px) {
+  .about-hero { grid-template-columns: 1fr; gap: var(--space-8); }
+  .about-portrait { max-width: 360px; margin: 0 auto; }
+  .about-row { grid-template-columns: 1fr; gap: var(--space-4); }
+  .skills { grid-template-columns: 1fr; }
+  .skill-group:nth-child(n) { padding: 0; border-left: 0; }
+  .skill-group:nth-child(n + 2) { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
+}
+
+@media (max-width: 700px) {
+  .about-lede { font-size: var(--font-size-body); }
+  .timeline-item { grid-template-columns: 1fr; gap: var(--space-1); }
+  .about-gallery { grid-template-columns: 1fr; }
+  .about-gallery .about-figure:first-child { max-width: 360px; width: 100%; margin: 0 auto; }
+  .about-quote { font-size: 19px; }
+}
+
+/* Between phone and desktop: bowling and stargazing side by side at equal
+   heights (3:4 and square: widths 3:4), the eagle across the row beneath. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .about-gallery { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
+  .about-gallery .about-figure:last-child { grid-column: 1 / -1; }
+}

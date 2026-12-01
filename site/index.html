@@ -4,20 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christopher M. Palmer</title>
-<meta name="description" content="Software engineering, data science and music composition by Christopher M. Palmer.">
+<meta name="description" content="Christopher Palmer is a data scientist, programmer and musician. Software engineering and data science projects, and original music.">
 <!-- pf:head -->
+<link rel="stylesheet" href="{{root}}home.css">
+<script src="{{root}}shared/card-previews.js" defer></script>
 </head>
 <body>
 <!-- pf:site-header section="home" -->
 <main id="main" class="page" tabindex="-1">
+
+<header class="home-hero">
+<img class="home-portrait" src="{{root}}about/images/portrait.webp" width="1000" height="1000" alt="Christopher Palmer smiling in a light blue suit, holding a keyboard synthesizer">
 <h1 class="display-title">Christopher M. Palmer</h1>
 <p class="subtitle">Software engineering and data science</p>
-<p class="lede">Interactive applications, data analyses and original music. This site is being built; the first application, the Pathfinding Visualizer, is live now.</p>
+<p class="lede">I am a data scientist, programmer, and musician with a love of learning, a passion for problem-solving, and a constant desire to create.</p>
 <div class="btn-row">
 <a class="btn btn-primary" href="{{root}}softwareengineering/">Software Engineering</a>
 <a class="btn" href="{{root}}datascience/">Data Science</a>
 </div>
-<p class="lede"><a href="{{root}}compositions/">Also a composer: explore my compositions →</a></p>
+<p class="home-composer"><a href="{{root}}compositions/">Also a composer: explore my compositions →</a></p>
+</header>
+
+<section class="home-band" aria-labelledby="se-title">
+<h2 class="eyebrow" id="se-title">Software Engineering</h2>
+<p class="home-band-intro">Interactive applications. Each one opens directly into the working app.</p>
+<div class="card-grid">
+<article class="card has-accent" style="--accent: #65c98b">
+<div class="card-media" data-card-preview data-label="Pathfinding Visualizer preview">
+<video muted loop playsinline preload="none" width="1200" height="750" poster="{{root}}previews/pathfinding-visualizer/poster.webp" role="img" aria-label="Pathfinding Visualizer: A* searches generated terrain and draws the shortest path">
+<source src="{{root}}previews/pathfinding-visualizer/preview.webm" type="video/webm">
+<source src="{{root}}previews/pathfinding-visualizer/preview.mp4" type="video/mp4">
+</video>
+<button type="button" class="card-media-toggle" hidden></button>
+</div>
+<h3 class="card-title"><a href="{{root}}softwareengineering/pathfindingvisualizer/">Pathfinding Visualizer</a></h3>
+<p class="card-summary">Compare nine pathfinding algorithms as they search generated or hand-painted terrain.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">JavaScript</span><span class="badge">Canvas</span></div>
+<p class="card-action" aria-hidden="true">Open app →</p>
+</article>
+<article class="card has-accent" style="--accent: #267648">
+<div class="card-media" data-card-preview data-label="Genetic Snake preview">
+<video muted loop playsinline preload="none" width="1200" height="750" poster="{{root}}previews/genetic-snake/poster.webp" role="img" aria-label="Genetic Snake: an evolved neural network steers the snake, with its vision rays and network activity">
+<source src="{{root}}previews/genetic-snake/preview.webm" type="video/webm">
+<source src="{{root}}previews/genetic-snake/preview.mp4" type="video/mp4">
+</video>
+<button type="button" class="card-media-toggle" hidden></button>
+</div>
+<h3 class="card-title"><a href="{{root}}softwareengineering/geneticsnake/">Genetic Snake</a></h3>
+<p class="card-summary">A genetic algorithm evolves a neural network that learns to play Snake, from random moves to clearing the whole board.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">Python</span><span class="badge">TypeScript</span><span class="badge">Canvas</span></div>
+<p class="card-action" aria-hidden="true">Open demo →</p>
+</article>
+<article class="card has-accent" style="--accent: #facc15">
+<div class="card-media" data-card-preview data-label="Sorting Visualizer preview">
+<video muted loop playsinline preload="none" width="1200" height="750" poster="{{root}}previews/sorting-visualizer/poster.webp" role="img" aria-label="Sorting Visualizer: heap sort puts a 25 by 25 grid of colors in order by hue, building the sorted rows up from the bottom">
+<source src="{{root}}previews/sorting-visualizer/preview.webm" type="video/webm">
+<source src="{{root}}previews/sorting-visualizer/preview.mp4" type="video/mp4">
+</video>
+<button type="button" class="card-media-toggle" hidden></button>
+</div>
+<h3 class="card-title"><a href="{{root}}softwareengineering/sortingvisualizer/">Sorting Visualizer</a></h3>
+<p class="card-summary">Watch seven sorting algorithms put a grid of colors in order by hue, with step-by-step tutorials and a comparison of every algorithm you run.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">JavaScript</span><span class="badge">Canvas</span></div>
+<p class="card-action" aria-hidden="true">Open app →</p>
+</article>
+</div>
+<p class="home-band-more"><a href="{{root}}softwareengineering/">View all software engineering →</a></p>
+</section>
+
+<section class="home-band" aria-labelledby="ds-title">
+<h2 class="eyebrow" id="ds-title">Data Science</h2>
+<p class="home-band-intro">Analyses, models and interactive data tools.</p>
+<div class="card-grid">
+<article class="card has-accent" style="--accent: #009494">
+<div class="card-media">
+<img src="{{root}}previews/philly-crime-and-sports/thumbnail.webp" width="1200" height="750" loading="lazy" alt="Philly Crime &amp; Sports: crime reports per day over several seasons, with Eagles game days in green sitting low in each season">
+</div>
+<h3 class="card-title"><a href="{{root}}datascience/phillycrimesports/">Philly Crime &amp; Sports</a></h3>
+<p class="card-summary">Does crime in Philadelphia change when the Eagles play? Nine seasons of city crime reports, set against every game.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">Python</span><span class="badge">pandas</span></div>
+<p class="card-action" aria-hidden="true">Read analysis →</p>
+</article>
+<article class="card has-accent" style="--accent: #5b9cff">
+<div class="card-media" data-card-preview data-label="FrequenSee preview">
+<video muted loop playsinline preload="none" width="1200" height="750" poster="{{root}}previews/frequensee/poster.webp" role="img" aria-label="FrequenSee: a pink-noise sweep from 20 Hz to 20 kHz moves across the RTA spectrum while the spectrogram fills in below">
+<source src="{{root}}previews/frequensee/preview.webm" type="video/webm">
+<source src="{{root}}previews/frequensee/preview.mp4" type="video/mp4">
+</video>
+<button type="button" class="card-media-toggle" hidden></button>
+</div>
+<h3 class="card-title"><a href="{{root}}datascience/frequensee/">FrequenSee</a></h3>
+<p class="card-summary">Analyze WAV audio the way a sound level meter does: SPL and Leq over time with A, C and Z weighting, plus a real-time spectrum and spectrogram.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">TypeScript</span><span class="badge">Signal processing</span></div>
+<p class="card-action" aria-hidden="true">Open app →</p>
+</article>
+<article class="card has-accent" style="--accent: #284a63">
+<div class="card-media">
+<img src="{{root}}previews/alzheimers-mri/thumbnail.webp" width="1200" height="750" loading="lazy" alt="Alzheimer's MRI Classification: three brain MRI slices, Non-Demented, Very Mild and Mild Demented, with Grad-CAM highlights growing in the enlarged ventricles">
+</div>
+<h3 class="card-title"><a href="{{root}}datascience/alzheimersmri/">Alzheimer&rsquo;s MRI Classification</a></h3>
+<p class="card-summary">Convolutional neural networks classify brain MRI scans by dementia status and severity, with Grad-CAM showing where each model looks.</p>
+<div class="card-meta"><span class="badge badge-positive">Live</span><span class="badge">Python</span><span class="badge">TensorFlow</span></div>
+<p class="card-action" aria-hidden="true">Read analysis →</p>
+</article>
+</div>
+<p class="home-band-more"><a href="{{root}}datascience/">View all data science →</a></p>
+</section>
+
+<section class="home-band home-band-light" aria-labelledby="music-title">
+<h2 class="eyebrow" id="music-title">Compositions</h2>
+<p class="home-band-intro">I write classical music, sacred music, and songs that tell stories. I'm also a classically trained pianist.</p>
+<div class="btn-row"><a class="btn" href="{{root}}compositions/">Explore compositions →</a></div>
+</section>
+
+<section class="home-band home-about" aria-labelledby="about-title">
+<h2 class="eyebrow" id="about-title">About</h2>
+<p class="home-band-intro">I earned my bachelor's degrees in Computer Science and Music Theory and Composition in 2024 and completed my master's degree in Data Science at Eastern University in 2025. I am particularly interested in opportunities in data science, artificial intelligence, and software engineering. Outside of work, I'm an avid bowler with three custom bowling balls and a personal best of 235.</p>
+<p class="home-band-more"><a href="{{root}}about/">More about me →</a></p>
+<ul class="home-contact">
+<li><a href="mailto:hire.chrisp.now@gmail.com">Email</a></li>
+<li><a href="https://www.linkedin.com/in/christopher-palmer-0224081a4/">LinkedIn ↗<span class="sr-only"> (opens external site)</span></a></li>
+<li><a href="https://github.com/chrisp-bacon2024">GitHub ↗<span class="sr-only"> (opens external site)</span></a></li>
+<li><a href="{{root}}about/Christopher-Palmer-Resume.pdf" download>Résumé (PDF, 100 KB)</a></li>
+</ul>
+</section>
+
 </main>
 <!-- pf:site-footer -->
 </body>

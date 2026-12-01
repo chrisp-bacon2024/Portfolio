@@ -106,15 +106,20 @@ export function renderSiteFooter({ nav, root, year = new Date().getFullYear() })
     const links = nav.sections
         .map(section => `<li><a class="pf-footer-link" href="${root}${section.path}">${escapeHtml(section.label)}</a></li>`)
         .join("\n");
-    const github = nav.githubUrl
-        ? `<li><a class="pf-footer-link" href="${escapeHtml(nav.githubUrl)}">GitHub<span aria-hidden="true"> ↗</span><span class="pf-sr-only"> (opens external site)</span></a></li>`
+    const external = (url, label) => url
+        ? `<li><a class="pf-footer-link" href="${escapeHtml(url)}">${label}<span aria-hidden="true"> ↗</span><span class="pf-sr-only"> (opens external site)</span></a></li>`
         : "";
+    const contact = [
+        external(nav.githubUrl, "GitHub"),
+        external(nav.linkedinUrl, "LinkedIn"),
+        nav.email ? `<li><a class="pf-footer-link" href="mailto:${escapeHtml(nav.email)}">Email</a></li>` : ""
+    ].filter(Boolean).join("\n");
 
     return `<footer class="pf-scope pf-site-footer">
 <a class="pf-wordmark" href="${root}">${escapeHtml(nav.siteName)}</a>
 <ul class="pf-footer-links">
 ${links}
-${github}
+${contact}
 </ul>
 <p class="pf-footer-copy">© ${year} ${escapeHtml(nav.siteName)}</p>
 </footer>`;

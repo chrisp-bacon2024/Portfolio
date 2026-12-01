@@ -1,0 +1,49 @@
+/* Homepage (BRAND_GUIDELINES 7.5). Loads after base.css. */
+
+.home-hero { text-align: center; }
+.home-portrait {
+  display: block;
+  width: 144px;
+  height: 144px;
+  margin: 0 auto var(--space-6);
+  border: var(--border);
+  border-radius: var(--radius-control);
+}
+.home-composer {
+  margin: var(--space-5) 0 0;
+  font-size: var(--font-size-ui);
+}
+
+/* Bands: separated by space and a slate-200 rule, never by colour. */
+.home-band {
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-rule);
+  text-align: center;
+}
+.home-band-intro {
+  max-width: 60ch;
+  margin: var(--space-3) auto 0;
+  color: var(--color-text-ui);
+}
+.home-band .card-grid { margin-top: var(--space-6); text-align: left; }
+.home-band-more {
+  margin: var(--space-6) 0 0;
+  font-size: var(--font-size-ui);
+}
+
+.home-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-ui);
+}
+
+@media (max-width: 700px) {
+  .home-band { margin-top: var(--space-12); padding-top: var(--space-8); }
+  .home-portrait { width: 120px; height: 120px; }
+}

@@ -47,9 +47,10 @@ test("a complete fixture site passes every check", () => {
     // The real section pages link to the real projects, which this fixture
     // config replaces, so the checker must report those links (pages can't
     // link to projects that aren't published), and nothing else. A project
-    // may also be linked from another section's page, or to a #fragment.
+    // may also be linked from another section's page, from the homepage's
+    // featured cards, or to a #fragment.
     const projects = loadConfig().projects;
-    const projectLink = /^[a-z]+\/index\.html: broken reference "\.\.\/([^"#]+)(#[^"]*)?"$/;
+    const projectLink = /^(?:[a-z]+\/index\.html: broken reference "\.\.\/|index\.html: broken reference "\.\/)([^"#]+)(#[^"]*)?"$/;
     for (const error of errors) {
         const match = error.match(projectLink);
         assert.ok(match && projects.some(p => p.route === match[1]), `unexpected error: ${error}`);
