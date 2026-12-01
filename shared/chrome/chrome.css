@@ -200,7 +200,19 @@
   min-width: 0;
 }
 
-.pf-bar .pf-wordmark { font-size: 12px; }
+.pf-bar .pf-wordmark { position: relative; font-size: 12px; }
+/* The sky rule, as under the site header's wordmark, positioned below the
+   text so the bar's height and alignment don't change. */
+.pf-bar .pf-wordmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 20px;
+  height: 2px;
+  border-radius: var(--pf-radius-xs);
+  background: var(--pf-color-accent);
+}
 
 .pf-crumbs {
   display: flex;
@@ -331,7 +343,7 @@
   display: block;
   width: 24px;
   height: 2px;
-  margin: 4px auto 0;
+  margin: 4px 0 0;
   border-radius: var(--pf-radius-xs);
   background: var(--pf-color-accent);
 }

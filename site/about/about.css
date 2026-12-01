@@ -195,12 +195,13 @@
 
 .about-closing { text-align: center; }
 .about-closing p { max-width: var(--measure); margin: var(--space-4) auto 0; }
+.about-closing .about-heading { width: fit-content; max-width: 100%; margin-inline: auto; }
 .about-closing .about-heading::after {
   content: "";
   display: block;
   width: var(--title-rule-width);
   height: var(--title-rule-height);
-  margin: var(--space-3) auto 0;
+  margin: var(--space-3) 0 0;
   border-radius: var(--radius-xs);
   background: var(--color-accent);
 }

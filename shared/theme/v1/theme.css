@@ -24,9 +24,12 @@
 /* ---- Titles (3.3, 4.3) ---- */
 
 /* Page title: uppercase, letter-spaced, navy, with the short sky rule under
-   it. Alignment is left to the page. */
+   it. The title is as wide as its text and centred; the rule starts under
+   the title's first letter, matching the wordmark in the site header. */
 .page-title {
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);
@@ -38,7 +41,7 @@
   display: block;
   width: var(--title-rule-width);
   height: var(--title-rule-height);
-  margin: 6px auto 0;
+  margin: 6px 0 0;
   border-radius: var(--radius-xs);
   background: var(--color-accent);
 }

@@ -57,18 +57,21 @@ a:hover {
   text-align: center;
   line-height: var(--leading-tight);
 }
+/* The sky rule starts under the first letter (as in the theme's .page-title). */
 .display-title::after {
   content: "";
   display: block;
   width: var(--title-rule-width);
   height: var(--title-rule-height);
-  margin: 6px auto 0;
+  margin: 6px 0 0;
   border-radius: var(--radius-xs);
   background: var(--color-accent);
 }
 
 .display-title {
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   font-size: var(--font-size-display);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);

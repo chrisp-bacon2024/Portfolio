@@ -140,7 +140,7 @@ The base size is the browser default **16px** (not set in the CSS). Line height 
 
 | Role | Size | Weight | Letter spacing | Transform | Colour | Notes |
 |---|---|---|---|---|---|---|
-| Page title (H1) | `clamp(22px, 4.5vw, 30px)` | 700 | `0.08em` | UPPERCASE | Navy `#284a63` | Centred; 56×3px sky rule 6px below, radius 2px. |
+| Page title (H1) | `clamp(22px, 4.5vw, 30px)` | 700 | `0.08em` | UPPERCASE | Navy `#284a63` | Centred; 56×3px sky rule 6px below, radius 2px, left-aligned under the first letter (every sky rule on the site starts at the left edge of its text). |
 | Section title (H2) | 12px | 700 | `0.06em` | UPPERCASE | Slate-600 `#475569` | Centred above its controls. |
 | Button / control text | 16px (inherited) | 400 | normal | none | Slate-700 `#334155` (white when selected) | |
 | Row label ("Paint:", "Map:") | 12px | 600 | normal | none | Black (default) | `white-space: nowrap`, 4px right margin. |
@@ -509,7 +509,9 @@ body {
 button, input, select, textarea { font: inherit; }
 
 .page-title {
-  margin: 0;
+  width: fit-content;    /* as wide as the text, so the rule starts under its first letter */
+  max-width: 100%;
+  margin: 0 auto;
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);
@@ -523,7 +525,7 @@ button, input, select, textarea { font: inherit; }
   display: block;
   width: var(--title-rule-width);
   height: var(--title-rule-height);
-  margin: 6px auto 0;
+  margin: 6px 0 0;       /* left-aligned under the title, like the wordmark */
   border-radius: var(--radius-xs);
   background: var(--color-accent);
 }
@@ -614,7 +616,7 @@ There are two navigation surfaces with the same identity: the **site header** on
 A compact strip that gives every hosted app consistent branding and a way home, **without restyling the app beneath it**.
 
 - **Height:** 40px. White background with a 1px slate-300 bottom border. It uses the brand tokens and serif type, even when the app uses something else (7.8).
-- **Left:** a small wordmark (12px, bold, uppercase, `.08em` tracking, navy) linking to Home, then a breadcrumb in 13px slate-500, e.g. `Software Engineering / Pathfinding Visualizer`. The section name links to its gallery.
+- **Left:** a small wordmark (12px, bold, uppercase, `.08em` tracking, navy, with a 20×2px sky rule beneath, left-aligned) linking to Home, then a breadcrumb in 13px slate-500, e.g. `Software Engineering / Pathfinding Visualizer`. The section name links to its gallery.
 - **Right:**
   - optional "Source ↗" and "About this project" links;
   - a compact menu button (`▾`) that opens the full main navigation as a dropdown (4.5).
