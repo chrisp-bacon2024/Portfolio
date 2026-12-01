@@ -65,13 +65,13 @@ Add an entry to `projects.json`:
 | Field | Meaning |
 |---|---|
 | `id` | Lowercase kebab-case. Also the folder name under `.sources/`. |
-| `title` | Shown in the breadcrumb and the browser tab. |
+| `title` | Shown in the browser tab. |
 | `section` | One of the navigation sections: `softwareengineering`, `datascience`, `compositions`, `about`. |
 | `route` | URL path. Must start with the section; unhyphenated words, per BRAND_GUIDELINES §7.2; ends with `/`. |
 | `repo`, `branch` | What CI clones. |
 | `localPath` | Where the project lives on your machine, relative to this repository. Override it per machine in `projects.local.json` (gitignored). |
 | `entry` | The page that gets the portfolio bar. |
-| `sourceUrl` | Optional. Adds the "Source ↗" link to the bar. |
+| `sourceUrl` | Optional. The project's source repository, for reference; the "Source ↗" link itself is on the project's card. |
 | `include` | Allowlist of files to publish, as globs. Tests, Markdown, PDFs, `package.json`, dotfiles and `node_modules` are never published even if they match. |
 | `build` | Optional. For projects that must be compiled; see [Projects with a build step](#projects-with-a-build-step). |
 | `test` | Optional. The command CI runs in the project folder before deploying. |
@@ -106,7 +106,7 @@ Check that:
 - the app works, with the bar and Menu above it;
 - nothing scrolls unexpectedly at phone and desktop widths;
 - the app's keyboard shortcuts don't fire while the Menu is open;
-- the card and breadcrumb links work;
+- the card links work, and the menu highlights the right section;
 - the build's file count is plausible (no data files missing).
 
 ## 4. Commit and push, project first

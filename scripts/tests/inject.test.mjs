@@ -27,25 +27,25 @@ test("injection adds chrome assets, the bar and the site name, and nothing else"
     assert.equal(strip(out), strip(APP_HTML));
 });
 
-test("bar: wordmark, breadcrumb, source link, five-item menu with parent section current", () => {
+test("bar: the site header, with the project's section current", () => {
     const out = injectPortfolioBar(APP_HTML, { nav, root: "../../", project });
+    assert.match(out, /class="pf-scope pf-site-header pf-bar-root" data-pf-bar data-pf-isolate/);
     assert.match(out, /class="pf-wordmark" href="\.\.\/\.\.\/">Christopher M\. Palmer</);
-    assert.match(out, /href="\.\.\/\.\.\/softwareengineering\/">Software Engineering<\/a>/);
-    assert.match(out, /aria-current="page">Demo App</);
-    assert.match(out, /href="https:\/\/github\.com\/example\/demo">Source/);
-    assert.match(out, /data-pf-isolate/);
     assert.match(out, /aria-expanded="false" aria-controls="pf-bar-menu"/);
+    // The same menu as portfolio pages: no breadcrumb or source link.
+    assert.doesNotMatch(out, /Breadcrumb|Demo App<|>Source/);
 
     const menu = out.match(/<ul class="pf-menu-list">([\s\S]*?)<\/ul>/)[1];
     const labels = [...menu.matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]);
     assert.deepEqual(labels, ["Home", "Software Engineering", "Data Science", "Compositions", "About"]);
     assert.equal((menu.match(/aria-current/g) || []).length, 1);
     assert.match(menu, /softwareengineering\/" aria-current="true">/);
-});
 
-test("source link is optional", () => {
-    const out = injectPortfolioBar(APP_HTML, { nav, root: "./", project: { ...project, sourceUrl: undefined } });
-    assert.doesNotMatch(out, /Source/);
+    // Its logo and navigation are exactly the site header's.
+    const page = renderSitePage('<!-- pf:site-header section="softwareengineering" -->', { nav, root: "../../", file: "t.html" });
+    const inner = html => html.match(/<div class="pf-site-header-inner">[\s\S]*?<\/nav>/)[0]
+        .replace(/pf-(bar|site)-menu/g, "MENU").replace(/aria-current="(page|true)"/, "CURRENT");
+    assert.equal(inner(out), inner(page));
 });
 
 test("injection refuses malformed or already-injected HTML", () => {

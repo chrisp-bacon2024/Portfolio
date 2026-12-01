@@ -14,7 +14,13 @@
    chrome, and the chrome never restyles the app. */
 
 :root {
-  --pf-bar-height: 40px; /* hosted apps subtract this from their viewport height */
+  /* Height of the site header, border included. It's the same header on
+     portfolio pages and inside hosted apps, and apps subtract this from
+     their viewport height. */
+  --pf-bar-height: 61px;
+}
+@media (max-width: 700px) {
+  :root { --pf-bar-height: 57px; }
 }
 
 /* ---- Scope root: re-establishes brand typography inside the chrome ---- */
@@ -173,91 +179,7 @@
   .pf-menu-panel .pf-nav-link { min-height: 44px; }
 }
 
-/* ---- Portfolio bar (inside hosted applications, 7.4) ---- */
-
-.pf-bar-root {
-  position: relative;
-  z-index: var(--pf-z-chrome);
-  flex: none;
-}
-
-.pf-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: var(--pf-bar-height);
-  padding: 0 20px;
-  border-bottom: var(--pf-border);
-  background: var(--pf-color-white);
-  font-size: 13px;
-}
-
-.pf-bar-start {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.pf-bar .pf-wordmark { position: relative; font-size: 12px; }
-/* The sky rule, as under the site header's wordmark, positioned below the
-   text so the bar's height and alignment don't change. */
-.pf-bar .pf-wordmark::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 20px;
-  height: 2px;
-  border-radius: var(--pf-radius-xs);
-  background: var(--pf-color-accent);
-}
-
-.pf-crumbs {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  padding-left: 12px;
-  border-left: var(--pf-border);
-  white-space: nowrap;
-}
-.pf-crumbs-list { display: flex; align-items: center; min-width: 0; }
-.pf-crumbs-list > li { display: flex; align-items: center; min-width: 0; }
-.pf-crumb-sep { margin: 0 6px; color: var(--pf-color-text-muted); }
-.pf-scope .pf-crumb-link { color: var(--pf-color-text-secondary); }
-.pf-scope .pf-crumb-link:hover {
-  color: var(--pf-color-navy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.pf-crumb-current {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--pf-color-text-ui);
-}
-
-.pf-bar-end {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: none;
-}
-
-.pf-scope .pf-bar-link { color: var(--pf-color-label); white-space: nowrap; }
-.pf-scope .pf-bar-link:hover {
-  color: var(--pf-color-navy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 700px) {
-  .pf-bar { padding: 0 10px; }
-  .pf-bar .pf-crumbs,
-  .pf-bar .pf-bar-link { display: none; }
-}
-
-/* ---- Site header (portfolio pages, 7.4) ---- */
+/* ---- Site header (portfolio pages and, as the portfolio bar, hosted apps; 7.4) ---- */
 
 .pf-site-header {
   position: relative;
@@ -272,9 +194,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  /* A fixed height (less the 1px border), so apps can reserve it exactly. */
+  height: calc(var(--pf-bar-height) - 1px);
   max-width: calc(var(--pf-content-max) + 40px);
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 0 20px;
 }
 
 .pf-site-header .pf-wordmark { font-size: 19px; }
@@ -322,7 +246,7 @@
 .pf-menu-label-short { display: none; }
 
 @media (max-width: 700px) {
-  .pf-site-header-inner { gap: 12px; padding: 10px 16px; }
+  .pf-site-header-inner { gap: 12px; padding: 0 16px; }
   .pf-site-header .pf-wordmark { font-size: 16px; }
   .pf-site-header .pf-menu-label { display: none; }
   .pf-site-header .pf-menu-label-short { display: inline; }

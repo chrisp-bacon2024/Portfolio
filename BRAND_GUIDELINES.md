@@ -597,35 +597,28 @@ Visitors must never pass through an intermediate description page to reach a wor
 
 ### 7.4 Navigation and the shared portfolio bar
 
-There are two navigation surfaces with the same identity: the **site header** on portfolio pages, and the slimmer **portfolio bar** on top of each hosted application.
+There is one navigation surface: the **site header**. It sits at the top of every portfolio page and, as the **portfolio bar**, on top of each hosted application, with the same markup, size and behaviour, so the menu never changes as a visitor moves between pages and apps. The URL shows where they are, so there is no breadcrumb.
 
 #### Main navigation (site header)
 
 | Part | Spec |
 |---|---|
 | Items, in order | **Home · Software Engineering · Data Science · Compositions · About**. The order and labels are the same on every page. |
-| Bar | White, `padding: 12px 20px`, `border-bottom: 1px solid #cbd5e1`, no shadow. Optional `position: sticky; top: 0; z-index: 10` with a solid white background. |
+| Bar | White, a fixed height of 61px (57px at 700px or narrower) including `border-bottom: 1px solid #cbd5e1`, `padding: 0 20px`, no shadow. The height is `--pf-bar-height`, which apps use to reserve room for it. |
 | Wordmark (left) | "CHRISTOPHER M. PALMER": bold, uppercase, `letter-spacing: .08em`, navy, 18–20px, with a 32px × 3px sky rule beneath, left-aligned. Links to Home. |
 | Links | Section-title style: 13px, bold, uppercase, `.06em` tracking, slate-600, 6px gaps, `padding: 8px 12px`, 6px radius. |
 | Link hover | Slate-100 background. |
-| Current section | The **[Existing]** selected-button treatment (navy background, sky border, white text) plus `aria-current="page"`. Project pages and apps highlight their parent section. |
-| At 900px or narrower | The links collapse into the dropdown pattern (4.5). The trigger shows the current section name and a `▾` caret. The menu is a white surface with an 8px radius and the float shadow. |
+| Current section | The **[Existing]** selected-button treatment (navy background, sky border, white text) plus `aria-current="page"` on section pages. Project pages and apps highlight their parent section (`aria-current="true"`). |
+| At 900px or narrower | The links collapse into the dropdown pattern (4.5). The trigger shows the current section name and a `▾` caret (just "Menu" at 700px or narrower). The menu is a white surface with an 8px radius and the float shadow. |
 
 #### Portfolio bar (inside applications)
 
-A compact strip that gives every hosted app consistent branding and a way home, **without restyling the app beneath it**.
-
-- **Height:** 40px. White background with a 1px slate-300 bottom border. It uses the brand tokens and serif type, even when the app uses something else (7.8).
-- **Left:** a small wordmark (12px, bold, uppercase, `.08em` tracking, navy, with a 20×2px sky rule beneath, left-aligned) linking to Home, then a breadcrumb in 13px slate-500, e.g. `Software Engineering / Pathfinding Visualizer`. The section name links to its gallery.
-- **Right:**
-  - optional "Source ↗" and "About this project" links;
-  - a compact menu button (`▾`) that opens the full main navigation as a dropdown (4.5).
-- **At 700px or narrower:** show only the wordmark and the menu button.
+The site header above, injected at build time at the top of each hosted app, **without restyling the app beneath it**. It uses the brand tokens and serif type, even when the app uses something else (7.8). Links to a project's source live on its card, not in the bar.
 
 **Integration rules:**
-1. **One snippet for every app.** Ship the bar as a single, self-contained snippet: a small HTML fragment plus `portfolio-bar.css`, optionally as a Web Component (`<portfolio-bar section="softwareengineering" project="Pathfinding Visualizer">`). Every app includes the same snippet, whatever framework it is built with.
+1. **One snippet for every app.** The build injects the same self-contained snippet (the header's HTML plus `shared/chrome/chrome.css` and `chrome.js`) into every app, whatever framework it is built with.
 2. **No style leakage.** Prefix every class with `pf-` (or use Shadow DOM), and don't ship global resets. The bar must not change the app's fonts, colours or layout, and the app's CSS must not change the bar.
-3. **Fit the app around the bar.** The app reserves the bar's height. Full-viewport apps such as the Pathfinding Visualizer, whose root is `height: 100vh`, change to `height: calc(100dvh - var(--pf-bar-height, 40px))`. This is the only change an existing app should need.
+3. **Fit the app around the bar.** The app reserves the bar's height. Full-viewport apps such as the Pathfinding Visualizer, whose root is `height: 100vh`, change to `height: calc(100dvh - var(--pf-bar-height, 0px))`. This is the only change an existing app should need.
 4. **Leave app interfaces alone.** Apps keep their existing toolbars, controls, interaction models and visualization colours. Align them with the brand where it's cheap and harmless (the navy selected state, 1px slate borders, 6px radii), but never at the cost of an app's specialized UI.
 
 ### 7.5 Homepage

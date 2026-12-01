@@ -8,7 +8,7 @@ The visual reference for everything here is [BRAND_GUIDELINES.md](BRAND_GUIDELIN
 
 - **Each application stays in its own repository.** This repository never holds a copy of an application's source. The build reads each application from its repository (or your local clone) and publishes it at its route.
 - **[projects.json](projects.json)** lists the hosted applications: repository, branch, route, section, which files to publish (`include`), the test command, and an optional build step for applications that must be compiled.
-- **The portfolio bar** (wordmark, breadcrumb, source link, site menu) is added to each application's `index.html` at build time. Nothing else in the application changes.
+- **The portfolio bar** (the same site header and menu as the portfolio pages) is added to each application's `index.html` at build time. Nothing else in the application changes.
 - **The site is live at <https://christophermpalmer.com/>**, deployed by GitHub Actions to GitHub Pages.
 - **The output is static files.** Every route is a real folder with an `index.html`, so direct links and refreshes work without a router.
 
