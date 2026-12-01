@@ -639,11 +639,11 @@ The homepage puts Software Engineering and Data Science first, and gives Composi
    - two equal buttons: **Software Engineering** (navy primary) and **Data Science** (white secondary);
    - a quiet text link beneath: "Also a composer — listen to my compositions →".
 2. **Software Engineering** band:
-   - an eyebrow ("SOFTWARE ENGINEERING"), a one-sentence intro, then 3 featured cards (7.6) that open their apps directly;
+   - a band heading ("SOFTWARE ENGINEERING": the page-title style one step down, 20–24px uppercase navy, with no sky rule: that is reserved for the page's main title and the wordmark), a one-sentence intro, then 3 featured cards (7.6) that open their apps directly;
    - a "View all software engineering →" link at the end.
 3. **Data Science** band: the same structure and visual weight as the Software Engineering band.
 4. **Compositions** band (deliberately lighter, but clearly visible):
-   - an eyebrow ("COMPOSITIONS") and a one-sentence intro;
+   - the same band heading ("COMPOSITIONS") and a one-sentence intro;
    - one featured piece shown with the embedded audio player (7.9);
    - an "Explore compositions →" button in the default white style.
 5. **About** teaser: two or three sentences, a link to About, and contact links.

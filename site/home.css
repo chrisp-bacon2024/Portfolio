@@ -21,9 +21,21 @@
   border-top: 1px solid var(--color-rule);
   text-align: center;
 }
+/* Band headings: the page-title style one step down, so each section reads
+   as a heading rather than a label. No sky rule: that marks the page's one
+   main title (and the wordmark), and the band's hairline already opens it. */
+.home-band-title {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 24px);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
 .home-band-intro {
   max-width: 60ch;
-  margin: var(--space-3) auto 0;
+  margin: var(--space-4) auto 0;
   color: var(--color-text-ui);
 }
 .home-band .card-grid { margin-top: var(--space-6); text-align: left; }
